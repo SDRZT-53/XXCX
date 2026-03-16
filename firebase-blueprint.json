@@ -1,0 +1,39 @@
+{
+  "entities": {
+    "CapturedUser": {
+      "title": "Captured User",
+      "description": "Information captured from users visiting the 404 page.",
+      "type": "object",
+      "properties": {
+        "phoneBrand": {
+          "type": "string",
+          "description": "The brand/model of the user's phone derived from User Agent."
+        },
+        "location": {
+          "type": "string",
+          "description": "The geographical location of the user."
+        },
+        "username": {
+          "type": "string",
+          "description": "A placeholder or captured username."
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the data was captured."
+        },
+        "userAgent": {
+          "type": "string",
+          "description": "Full user agent string."
+        }
+      },
+      "required": ["phoneBrand", "timestamp"]
+    }
+  },
+  "firestore": {
+    "captured_users": {
+      "schema": "CapturedUser",
+      "description": "Collection of captured user data."
+    }
+  }
+}

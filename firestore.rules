@@ -1,0 +1,28 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isAdmin() {
+      return isAuthenticated() && 
+             request.auth.token.email == "kristinaabigail94@gmail.com" && 
+             request.auth.token.email_verified == true;
+    }
+
+    match /captured_users/{userId} {
+      // Allow anyone to create a capture entry
+      allow create: if true; 
+      
+      // Only admin can read and manage the data
+      allow read, update, delete: if isAdmin();
+    }
+    
+    // Default deny
+    match /{path=**} {
+      allow read, write: if false;
+    }
+  }
+}

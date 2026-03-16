@@ -1,0 +1,5 @@
+{
+  "name": "User Progress Tracker Simulation",
+  "description": "A simulation app with an admin dashboard to track user device and location data captured via a stealth 404 page.",
+  "requestFramePermissions": ["geolocation"]
+}
